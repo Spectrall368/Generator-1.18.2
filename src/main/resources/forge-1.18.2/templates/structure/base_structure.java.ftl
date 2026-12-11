@@ -31,15 +31,12 @@
 <#-- @formatter:off -->
 package ${package}.world.structures;
 
-public class ${JavaModName}StructureBase extends StructureFeature<StructureConfiguration> {
+public abstract class ${JavaModName}StructureBase extends StructureFeature<StructureConfiguration> {
     public ${JavaModName}StructureBase() {
         super(StructureConfiguration.CODEC, ${JavaModName}StructureBase::createPiecesGenerator);
     }
 
-    @Override
-    public GenerationStep.Decoration step() {
-        return null;
-    }
+    public abstract GenerationStep.Decoration step();
 
     public static Optional<PieceGenerator<StructureConfiguration>> createPiecesGenerator(PieceGeneratorSupplier.Context<StructureConfiguration> context) {
         int topLandY = context.config().startHeight().sample(new Random(), new WorldGenerationContext(context.chunkGenerator(), context.heightAccessor()));
