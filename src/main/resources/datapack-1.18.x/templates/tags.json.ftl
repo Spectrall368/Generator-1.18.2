@@ -10,7 +10,7 @@
           <#list w.normalizeTagElements(tag.resourcePath(), 2, elements) as value>
 			<@tagEntry value value.getMappedValue(2)/><#sep>,
           </#list>
-      <#elseif type == "biomes" || type == "structures">
+      <#elseif type == "biomes">
           <#list w.normalizeTagElements(tag.resourcePath(), 0, elements) as value>
 			<@tagEntry value value/><#sep>,
           </#list>
